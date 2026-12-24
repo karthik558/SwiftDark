@@ -3,13 +3,15 @@ set -euo pipefail
 
 # Build SwiftDark .vsix and install it into your IDE.
 # Usage:
-#   ./scripts/build-and-install.sh                       # Prompt for version bump (Enter = patch), build & install
+#   ./scripts/build-and-install.sh                            # Prompt for version bump, build, install & optional publish
 #   ./scripts/build-and-install.sh --bump [patch|minor|major] # Auto-bump version (default: patch)
-#   ./scripts/build-and-install.sh --version 1.0.2       # Set explicit version
-#   ./scripts/build-and-install.sh --no-bump             # Keep current version without prompting
-#   ./scripts/build-and-install.sh --ide antigravity-ide # Install to a specific IDE CLI (name or path)
-#   ./scripts/build-and-install.sh --no-install          # Only build the .vsix file
-#   ./scripts/build-and-install.sh --dry-run             # Show what would run without modifying anything
+#   ./scripts/build-and-install.sh --version 1.2.2            # Set explicit version
+#   ./scripts/build-and-install.sh --no-bump                  # Keep current version without prompting
+#   ./scripts/build-and-install.sh --ide antigravity-ide      # Install to a specific IDE CLI (name or path)
+#   ./scripts/build-and-install.sh --no-install               # Only build the .vsix file
+#   ./scripts/build-and-install.sh --publish                  # Push to Git, GitHub tag, and VS Code Marketplace
+#   ./scripts/build-and-install.sh --no-publish               # Skip the publish prompt
+#   ./scripts/build-and-install.sh --dry-run                  # Show what would run without modifying anything
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -21,6 +23,7 @@ DRY_RUN=false
 BUMP_MODE=""
 EXPLICIT_VERSION=""
 NO_BUMP=false
+PUBLISH_MODE="prompt"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -49,12 +52,20 @@ while [[ $# -gt 0 ]]; do
       NO_INSTALL=true
       shift
       ;;
+    --publish)
+      PUBLISH_MODE="yes"
+      shift
+      ;;
+    --no-publish)
+      PUBLISH_MODE="no"
+      shift
+      ;;
     --dry-run)
       DRY_RUN=true
       shift
       ;;
     -h|--help)
-      sed -n '3,11p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '3,13p' "$0" | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *)
@@ -198,55 +209,142 @@ else
 fi
 
 if [[ "$NO_INSTALL" == true ]]; then
-  echo "Done (skipped install)."
+  echo "Skipped IDE install."
+else
+  # Detect IDE CLIs (PATH first, then standard macOS app bundles)
+  IDES=()
+  if [[ -n "$TARGET_IDE" ]]; then
+    if [[ -x "$TARGET_IDE" ]]; then
+      IDES=("$TARGET_IDE")
+    elif command -v "$TARGET_IDE" >/dev/null 2>&1; then
+      IDES=("$(command -v "$TARGET_IDE")")
+    else
+      echo "Error: IDE CLI '$TARGET_IDE' not found." >&2
+      exit 1
+    fi
+  else
+    for candidate in antigravity-ide code cursor codium; do
+      if command -v "$candidate" >/dev/null 2>&1; then
+        IDES+=("$(command -v "$candidate")")
+      fi
+    done
+    if [[ ${#IDES[@]} -eq 0 ]]; then
+      for bundle_bin in \
+        "/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" \
+        "/Applications/Antigravity.app/Contents/Resources/app/bin/antigravity" \
+        "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" \
+        "/Applications/Cursor.app/Contents/Resources/app/bin/cursor" \
+        "/Applications/VSCodium.app/Contents/Resources/app/bin/codium"; do
+        if [[ -x "$bundle_bin" ]]; then
+          IDES+=("$bundle_bin")
+        fi
+      done
+    fi
+  fi
+
+  if [[ ${#IDES[@]} -eq 0 ]]; then
+    echo "No supported IDE CLI found (checked: antigravity-ide, code, cursor, codium, and /Applications/*.app)." >&2
+    echo "Install manually via Extensions -> '...' -> Install from VSIX... -> $VSIX_FILE" >&2
+    exit 1
+  fi
+
+  for ide in "${IDES[@]}"; do
+    if [[ "$DRY_RUN" == true ]]; then
+      echo "[dry-run] Would run: $ide --install-extension \"$VSIX_FILE\" --force"
+    else
+      echo "Installing into $ide..."
+      "$ide" --install-extension "$VSIX_FILE" --force
+    fi
+  done
+
+  echo ""
+  echo "Done! Reload your IDE window (Cmd+Shift+P -> Developer: Reload Window) to apply changes."
+fi
+
+# Optional publish step: Git commit/push + GitHub tag release + VS Code Marketplace
+DO_PUBLISH=false
+if [[ "$PUBLISH_MODE" == "yes" ]]; then
+  DO_PUBLISH=true
+elif [[ "$PUBLISH_MODE" == "prompt" && -t 0 ]]; then
+  echo ""
+  read -r -p "Do you want to publish v${NEW_VERSION} to Git, GitHub, and the VS Code Marketplace? [y/N]: " PUB_ANS
+  if [[ "$PUB_ANS" =~ ^[Yy]([Ee][Ss])?$ ]]; then
+    DO_PUBLISH=true
+  fi
+fi
+
+if [[ "$DO_PUBLISH" == false ]]; then
   exit 0
 fi
 
-# Detect IDE CLIs (PATH first, then standard macOS app bundles)
-IDES=()
-if [[ -n "$TARGET_IDE" ]]; then
-  if [[ -x "$TARGET_IDE" ]]; then
-    IDES=("$TARGET_IDE")
-  elif command -v "$TARGET_IDE" >/dev/null 2>&1; then
-    IDES=("$(command -v "$TARGET_IDE")")
-  else
-    echo "Error: IDE CLI '$TARGET_IDE' not found." >&2
-    exit 1
-  fi
-else
-  for candidate in antigravity-ide code cursor codium; do
-    if command -v "$candidate" >/dev/null 2>&1; then
-      IDES+=("$(command -v "$candidate")")
+TAG="v${NEW_VERSION}"
+
+# Verify CHANGELOG.md has release notes for this version (required by .github/workflows/release.yml)
+if [[ -f "CHANGELOG.md" ]] && ! grep -Fxq "## ${NEW_VERSION}" CHANGELOG.md; then
+  echo ""
+  echo "Warning: CHANGELOG.md is missing a '## ${NEW_VERSION}' heading." >&2
+  echo "The GitHub Release workflow (.github/workflows/release.yml) requires it." >&2
+  if [[ "$DRY_RUN" == false ]]; then
+    read -r -p "Continue publishing without matching CHANGELOG.md entry? [y/N]: " CONT_ANS
+    if [[ ! "$CONT_ANS" =~ ^[Yy]([Ee][Ss])?$ ]]; then
+      echo "Aborted publish. Add '## ${NEW_VERSION}' to CHANGELOG.md and try again." >&2
+      exit 1
     fi
-  done
-  if [[ ${#IDES[@]} -eq 0 ]]; then
-    for bundle_bin in \
-      "/Applications/Antigravity IDE.app/Contents/Resources/app/bin/antigravity-ide" \
-      "/Applications/Antigravity.app/Contents/Resources/app/bin/antigravity" \
-      "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" \
-      "/Applications/Cursor.app/Contents/Resources/app/bin/cursor" \
-      "/Applications/VSCodium.app/Contents/Resources/app/bin/codium"; do
-      if [[ -x "$bundle_bin" ]]; then
-        IDES+=("$bundle_bin")
-      fi
-    done
   fi
 fi
 
-if [[ ${#IDES[@]} -eq 0 ]]; then
-  echo "No supported IDE CLI found (checked: antigravity-ide, code, cursor, codium, and /Applications/*.app)." >&2
-  echo "Install manually via Extensions -> '...' -> Install from VSIX... -> $VSIX_FILE" >&2
+publish_vsce() {
+  local extra_args=()
+  if [[ -n "${VSCE_PAT:-}" ]]; then
+    extra_args=(-p "$VSCE_PAT")
+  fi
+  if command -v vsce >/dev/null 2>&1; then
+    vsce publish --packagePath "$VSIX_FILE" "${extra_args[@]}"
+  else
+    npx --yes @vscode/vsce@4.1.1 publish --packagePath "$VSIX_FILE" "${extra_args[@]}"
+  fi
+}
+
+echo ""
+echo "Publishing ${PKG_NAME} ${TAG}..."
+
+if [[ "$DRY_RUN" == true ]]; then
+  if [[ -n "$(git status --porcelain)" ]]; then
+    echo "[dry-run] Would run: git add -A && git commit -m \"release: ${TAG}\""
+  else
+    echo "[dry-run] Working tree clean (no commit needed)"
+  fi
+  echo "[dry-run] Would run: git push"
+  echo "[dry-run] Would run: git tag -a \"${TAG}\" -m \"SwiftDark ${TAG}\" && git push origin \"${TAG}\""
+  echo "[dry-run] Would run: vsce publish --packagePath \"${VSIX_FILE}\""
+  exit 0
+fi
+
+# 1. Commit & push changes to Git / GitHub
+if [[ -n "$(git status --porcelain)" ]]; then
+  git add -A
+  git commit -m "release: ${TAG}"
+fi
+git push
+
+# 2. Tag & push to trigger GitHub Release workflow
+if git rev-parse "$TAG" >/dev/null 2>&1; then
+  echo "Tag ${TAG} already exists locally; skipping tag creation."
+else
+  git tag -a "$TAG" -m "SwiftDark ${TAG}"
+  git push origin "$TAG"
+fi
+
+# 3. Publish to VS Code Marketplace
+echo "Publishing to VS Code Marketplace..."
+if ! publish_vsce; then
+  echo ""
+  echo "Tip: If you haven't logged in to vsce yet, run:" >&2
+  echo "  npx @vscode/vsce login karthik558" >&2
+  echo "or set the VSCE_PAT environment variable and re-run." >&2
   exit 1
 fi
 
-for ide in "${IDES[@]}"; do
-  if [[ "$DRY_RUN" == true ]]; then
-    echo "[dry-run] Would run: $ide --install-extension \"$VSIX_FILE\" --force"
-  else
-    echo "Installing into $ide..."
-    "$ide" --install-extension "$VSIX_FILE" --force
-  fi
-done
-
 echo ""
-echo "Done! Reload your IDE window (Cmd+Shift+P -> Developer: Reload Window) to apply changes."
+echo "Published ${PKG_NAME} ${TAG} to Git, GitHub, and the VS Code Marketplace!"
+echo "Marketplace: https://marketplace.visualstudio.com/items?itemName=karthik558.${PKG_NAME}"
