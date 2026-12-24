@@ -151,16 +151,23 @@ fi
 
 VSIX_FILE="$ROOT_DIR/${PKG_NAME}-${NEW_VERSION}.vsix"
 
-# Validate icon manifest before packaging
-python3 -c "
-import json, os, sys
-data = json.load(open('swiftdark-icons.json'))
-missing = [v['iconPath'] for v in data['iconDefinitions'].values() if not os.path.exists(v['iconPath'])]
-if missing:
-    print('Missing icon files:', missing, file=sys.stderr)
-    sys.exit(1)
-print(f'Validated {len(data[\"iconDefinitions\"])} icon definitions.')
-"
+# Fail early if a theme contribution or one of its assets is missing.
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+
+package = json.loads(Path("package.json").read_text())
+for kind in ("themes", "iconThemes", "productIconThemes"):
+    for entry in package["contributes"][kind]:
+        path = Path(entry["path"])
+        theme = json.loads(path.read_text())
+        assets = [icon["iconPath"] for icon in theme.get("iconDefinitions", {}).values() if "iconPath" in icon]
+        assets.extend(src["path"] for font in theme.get("fonts", []) for src in font["src"])
+        for asset in assets:
+            if not (path.parent / asset).is_file():
+                raise SystemExit(f"{path}: missing {asset}")
+        print(f"Validated {entry['label']}.")
+PYTHON
 
 echo "Packaging ${PKG_NAME} v${NEW_VERSION} -> ${VSIX_FILE}"
 

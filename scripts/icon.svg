@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>SwiftDark</title>
+  <defs>
+    <linearGradient id="sky" x2=".36" y2="1">
+      <stop stop-color="#60dcff"/><stop offset=".36" stop-color="#1685ff"/>
+      <stop offset=".72" stop-color="#2448de"/><stop offset="1" stop-color="#251381"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".25" y2="1">
+      <stop stop-color="white"/><stop offset=".4" stop-color="#8deaff"/>
+      <stop offset="1" stop-color="#7875ff"/>
+    </linearGradient>
+    <linearGradient id="night" x2=".95" y2=".3">
+      <stop stop-color="#031449"/><stop offset="1" stop-color="#1641a8"/>
+    </linearGradient>
+    <linearGradient id="moon" x2=".3" y2="1">
+      <stop stop-color="white"/><stop offset=".64" stop-color="#e2f9ff"/>
+      <stop offset="1" stop-color="#8ce3ff"/>
+    </linearGradient>
+    <path id="tile" d="M256 17C366 17 420 17 458 55S495 147 495 256 495 419 458 457 366 495 256 495 92 495 54 457 17 365 17 256 17 93 54 55 146 17 256 17Z"/>
+    <clipPath id="clip"><use href="#tile"/></clipPath>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <path id="crescent" d="M226 85C234 83 238 90 232 96A163 163 0 0 0 381 365C390 363 394 371 388 377A174 174 0 1 1 226 85Z"/>
+    <path id="code" d="M290 163 231 220 290 277M365 163 424 220 365 277" fill="none" stroke-width="37" stroke-linejoin="round" stroke-linecap="round"/>
+  </defs>
+  <use href="#tile" fill="url(#sky)"/>
+  <g clip-path="url(#clip)">
+    <path d="M0 333Q199 343 371 133T550 85V530H0Z" fill="#070865" opacity=".2"/>
+    <path d="M-30 511C100 300 374 408 540 177V535H-30Z" fill="url(#night)"/>
+    <path d="M-11 528C220 328 369 501 543 240V530Z" fill="#778dff" opacity=".36"/>
+    <path d="M-20 526C227 404 306 568 534 328V512Z" fill="#624fff" opacity=".7"/>
+  </g>
+  <use href="#tile" fill="none" stroke="url(#rim)" stroke-width="6" opacity=".76"/>
+  <g filter="url(#shadow)" transform="translate(0 14)" opacity=".55">
+    <use href="#crescent" fill="#03094c"/><use href="#code" stroke="#03094c"/>
+  </g>
+  <use href="#crescent" fill="#579cf4" y="6"/><use href="#code" stroke="#84cbff" y="5"/>
+  <use href="#crescent" fill="url(#moon)" stroke="#fff" stroke-width="3"/>
+  <use href="#code" stroke="#fff"/>
+</svg>

@@ -1,0 +1,149 @@
+{
+  "fonts": [
+    {
+      "id": "swiftdark",
+      "weight": "normal",
+      "style": "normal",
+      "src": [
+        {
+          "path": "./swiftdark.woff",
+          "format": "woff"
+        }
+      ]
+    }
+  ],
+  "iconDefinitions": {
+    "files": {
+      "fontCharacter": "\\E001"
+    },
+    "file": {
+      "fontCharacter": "\\E002"
+    },
+    "search": {
+      "fontCharacter": "\\E003"
+    },
+    "source-control": {
+      "fontCharacter": "\\E004"
+    },
+    "git-branch": {
+      "fontCharacter": "\\E004"
+    },
+    "extensions": {
+      "fontCharacter": "\\E005"
+    },
+    "account": {
+      "fontCharacter": "\\E006"
+    },
+    "settings-gear": {
+      "fontCharacter": "\\E007"
+    },
+    "gear": {
+      "fontCharacter": "\\E007"
+    },
+    "settings": {
+      "fontCharacter": "\\E008"
+    },
+    "terminal": {
+      "fontCharacter": "\\E009"
+    },
+    "split-horizontal": {
+      "fontCharacter": "\\E00A"
+    },
+    "split-vertical": {
+      "fontCharacter": "\\E00B"
+    },
+    "layout-sidebar-left": {
+      "fontCharacter": "\\E00C"
+    },
+    "layout-sidebar-right": {
+      "fontCharacter": "\\E00D"
+    },
+    "layout-panel": {
+      "fontCharacter": "\\E00E"
+    },
+    "new-file": {
+      "fontCharacter": "\\E00F"
+    },
+    "new-folder": {
+      "fontCharacter": "\\E010"
+    },
+    "refresh": {
+      "fontCharacter": "\\E011"
+    },
+    "debug-restart": {
+      "fontCharacter": "\\E011"
+    },
+    "collapse-all": {
+      "fontCharacter": "\\E012"
+    },
+    "arrow-left": {
+      "fontCharacter": "\\E013"
+    },
+    "arrow-right": {
+      "fontCharacter": "\\E014"
+    },
+    "chevron-left": {
+      "fontCharacter": "\\E015"
+    },
+    "chevron-right": {
+      "fontCharacter": "\\E016"
+    },
+    "chevron-up": {
+      "fontCharacter": "\\E017"
+    },
+    "chevron-down": {
+      "fontCharacter": "\\E018"
+    },
+    "tree-item-expanded": {
+      "fontCharacter": "\\E019"
+    },
+    "close": {
+      "fontCharacter": "\\E01A"
+    },
+    "x": {
+      "fontCharacter": "\\E01A"
+    },
+    "check": {
+      "fontCharacter": "\\E01B"
+    },
+    "add": {
+      "fontCharacter": "\\E01C"
+    },
+    "remove": {
+      "fontCharacter": "\\E01D"
+    },
+    "ellipsis": {
+      "fontCharacter": "\\E01E"
+    },
+    "toolbar-more": {
+      "fontCharacter": "\\E01E"
+    },
+    "play": {
+      "fontCharacter": "\\E01F"
+    },
+    "debug-start": {
+      "fontCharacter": "\\E01F"
+    },
+    "debug-alt": {
+      "fontCharacter": "\\E020"
+    },
+    "debug-pause": {
+      "fontCharacter": "\\E021"
+    },
+    "debug-stop": {
+      "fontCharacter": "\\E022"
+    },
+    "bell": {
+      "fontCharacter": "\\E023"
+    },
+    "info": {
+      "fontCharacter": "\\E024"
+    },
+    "error": {
+      "fontCharacter": "\\E025"
+    },
+    "warning": {
+      "fontCharacter": "\\E026"
+    }
+  }
+}

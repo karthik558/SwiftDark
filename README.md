@@ -1,72 +1,65 @@
 <p align="center">
-  <img src="./icon.png" width="112" height="112" alt="SwiftDark icon" />
+  <img src="./icon.png" width="112" height="112" alt="SwiftDark crescent and code brackets" />
 </p>
 
 <h1 align="center">SwiftDark</h1>
 
 <p align="center">
-  Apple & Xcode-inspired <strong>Light</strong> and multi-shade <strong>Dark</strong> color themes for VS Code, Antigravity IDE, and the Antigravity App — complete with per-language syntax colors, tasteful italics, tuned terminal palettes, and custom SVG file icons.
+  Five Xcode-inspired palettes, adaptive file icons and rounded product icons for VS Code and Antigravity IDE.
 </p>
 
-<p align="center">
-  <a href="https://github.com/karthik558/SwiftDark/releases"><img src="https://img.shields.io/badge/release-v1.0.0-0A84FF?style=flat-square" alt="Release v1.0.0" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-30D158?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/themes-5%20variants-5DD8FF?style=flat-square" alt="5 Variants" />
-  <img src="https://img.shields.io/badge/icons-SwiftDark%20Icons-FD8F3F?style=flat-square" alt="SwiftDark Icons" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./previews/light.png">
+  <img src="./previews/obsidian.png" alt="SwiftDark in Antigravity IDE with the Explorer and TypeScript editor" width="100%">
+</picture>
 
----
+[Obsidian preview](./previews/obsidian.png) · [Light preview](./previews/light.png)
 
-## Included Themes
+## Choose a palette
 
-| Variant | Editor | Sidebar | Panel / Terminal | Vibe |
-| --- | --- | --- | --- | --- |
-| **SwiftDark** | `#1F1F24` | `#25252B` | `#1A1A1F` | Classic Xcode Default Dark |
-| **SwiftDark Dusk** | `#1B1D26` | `#21232E` | `#14161E` | Cool blue-charcoal Xcode Dusk |
-| **SwiftDark Midnight** | `#16161A` | `#1B1B20` | `#101014` | Deeper slate with punchier contrast |
-| **SwiftDark Obsidian** | `#0E0E11` | `#131317` | `#08080A` | OLED-leaning low-glare black |
-| **SwiftDark Light** | `#FFFFFF` | `#F5F5F7` | `#F8F8FA` | Crisp macOS / Xcode Default Light |
+| Theme | Editor | Sidebar | Terminal |
+| --- | --- | --- | --- |
+| SwiftDark | `#1C1D22` | `#26282F` | `#1F2026` |
+| SwiftDark Dusk | `#202236` | `#2B2E46` | `#23253A` |
+| SwiftDark Midnight | `#131927` | `#1E263A` | `#161C2C` |
+| SwiftDark Obsidian | `#0D1119` | `#171E2A` | `#0F141E` |
+| SwiftDark Light | `#FFFFFF` | `#F4F6FA` | `#F9FAFD` |
 
-## Highlights
+The palettes use pink keywords, coral strings, teal declarations and violet built-ins. Comments stay italic. TypeScript, JSX, Rust and C++ have additional language-specific rules. Each palette also covers terminal colors, version control, diagnostics and suggestions.
 
-- **Per-language syntax colors:**
-  - **TypeScript / TSX** — violet module keywords (`import`/`export`/`from`), magenta declarations (`const`/`let`/`function`), rose control flow (`return`/`await`/`if`), sky-blue imported identifiers, seafoam readonly constants, cyan types
-  - **React / JSX** — React cyan `<Component />` tags, coral intrinsic HTML tags (`<div>`, `<footer>`), italic amber props (`className`, `href`), blue expression braces `{ }`
-  - **Rust** — terracotta core keywords (`fn`/`impl`/`trait`), coral-red `mut`/`unsafe`, italic copper lifetimes (`'a`), tangerine macros (`println!`), aqua types, violet enum variants (`Ok`/`Err`/`Some`/`None`)
-  - **C / C++** — royal indigo keywords & templates, plum qualifiers (`const`/`constexpr`/`virtual`/`override`), amber preprocessor (`#include`/`#define`), cobalt `std::` namespaces, rose header includes
-- **Refined italics** — comments, doc comments, control keywords, storage modifiers, interfaces/protocols, parameters, decorators, attributes, CSS pseudo-classes, and Markdown links/quotes
-- **Xcode-style editor chrome** — subtle active line highlight, pill inlay hints, sticky scroll border, bracket pair guides, and matching `symbolIcon.*` / `debugIcon.*` / `testing.icon*` badges
-- **Internal terminal palette** — custom 16-color Xcode Console ANSI colors tuned per shade
-- **SwiftDark Icons** — 40 lightweight dark & light SVG file icons (`swift`, `ts`, `tsx`, `js`, `jsx`, `json`, `html`, `css`, `py`, `rs`, `go`, `c`, `cpp`, `md`, `yaml`, `sh`, `git`, `config`, folders)
+## Set up the editor
 
----
+Install a VSIX from [Releases](https://github.com/karthik558/SwiftDark/releases) using **Extensions → … → Install from VSIX…**, or build a local package with `./scripts/build-and-install.sh --no-bump --no-install`.
 
-## Installation
+Open the Command Palette with **⌘⇧P** on macOS or **Ctrl+Shift+P** on Windows and Linux. The three choices work independently.
 
-### VS Code / Antigravity IDE (`.vsix`)
+1. **Preferences: Color Theme** → pick a SwiftDark palette.
+2. **Preferences: File Icon Theme** → **SwiftDark Icons**. The file and folder artwork switches with the active palette.
+3. **Preferences: Product Icon Theme** → **SwiftDark Product Icons**. Common actions use rounded outlines that inherit the current UI colors. Other actions keep the editor’s default symbols.
 
-Download `swiftdark-1.0.0.vsix` from the [Releases](https://github.com/karthik558/SwiftDark/releases) page and install it:
+### Follow system appearance
 
-```bash
-code --install-extension swiftdark-1.0.0.vsix
+Merge these optional settings into your user `settings.json` to switch between Obsidian and Light with your OS.
+
+```json
+{
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredDarkColorTheme": "SwiftDark Obsidian",
+  "workbench.preferredLightColorTheme": "SwiftDark Light",
+  "workbench.iconTheme": "swiftdark-icons",
+  "workbench.productIconTheme": "swiftdark-product-icons",
+  "editor.roundedSelection": true
+}
 ```
 
-Then activate:
-1. **Preferences: Color Theme** (`Cmd+Shift+P`) → choose any **SwiftDark** variant
-2. **Preferences: File Icon Theme** (`Cmd+Shift+P`) → choose **SwiftDark Icons**
+The editor controls the shape of tabs, windows and panels. SwiftDark uses native theme colors and ships no runtime code or CSS patches.
 
-### Antigravity App UI Theme Plugin
+## Antigravity App
 
-Copy `antigravity-plugin` to your global plugins directory:
+Copy the contents of `antigravity-plugin/` to `~/.gemini/config/plugins/swiftdark/`. Select SwiftDark under **Settings → Appearance → Preset** and click **Apply**. This plugin supplies the five palettes. File and product icons belong to the IDE extension.
 
-```bash
-cp -R antigravity-plugin ~/.gemini/config/plugins/swiftdark
-```
+## Artwork
 
-Open **Settings > Appearance > Preset** (or the **SwiftDark** plugin card) and click **Apply**.
-
----
-
-## License
+The extension icon source is [scripts/icon.svg](./scripts/icon.svg). The product font and its manifest are checked in. To edit the glyphs, install `fonttools` and `skia-pathops` in a Python environment and run `python3 scripts/build-product-icons.py`. Packaging uses the existing font.
 
 [MIT](./LICENSE) © [Karthik Lal](https://github.com/karthik558)

@@ -1,8 +1,8 @@
 {
   "name": "swiftdark",
   "displayName": "SwiftDark",
-  "description": "Xcode-inspired Light and multi-shade Dark themes (Dark, Dusk, Midnight, Obsidian) with per-language colors, tasteful italics, terminal palette, and custom SVG file icons.",
-  "version": "1.0.1",
+  "description": "Five Xcode-inspired color themes, adaptive file icons and rounded product icons for light and dark workspaces.",
+  "version": "1.1.0",
   "publisher": "karthik558",
   "license": "MIT",
   "icon": "icon.png",
@@ -67,6 +67,13 @@
         "id": "swiftdark-icons",
         "label": "SwiftDark Icons",
         "path": "./swiftdark-icons.json"
+      }
+    ],
+    "productIconThemes": [
+      {
+        "id": "swiftdark-product-icons",
+        "label": "SwiftDark Product Icons",
+        "path": "./swiftdark-product-icons.json"
       }
     ]
   }

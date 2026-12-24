@@ -64,10 +64,10 @@
       "iconPath": "./icons/config.svg"
     },
     "folder_light": {
-      "iconPath": "./icons/folder.svg"
+      "iconPath": "./icons/folder-light.svg"
     },
     "folderOpen_light": {
-      "iconPath": "./icons/folder-open.svg"
+      "iconPath": "./icons/folder-open-light.svg"
     },
     "file_light": {
       "iconPath": "./icons/file-light.svg"
@@ -186,9 +186,9 @@
     "eslint.config.mjs": "js"
   },
   "light": {
+    "folder": "folder_light",
+    "folderExpanded": "folderOpen_light",
     "file": "file_light",
-    "folder": "folder",
-    "folderExpanded": "folderOpen",
     "fileExtensions": {
       "swift": "swift_light",
       "ts": "ts_light",
@@ -243,6 +243,48 @@
       "tailwind.config.ts": "ts_light",
       "postcss.config.mjs": "js_light",
       "eslint.config.mjs": "js_light"
+    },
+    "rootFolder": "folder_light",
+    "rootFolderExpanded": "folderOpen_light",
+    "languageIds": {
+      "swift": "swift_light",
+      "typescript": "ts_light",
+      "typescriptreact": "tsx_light",
+      "javascript": "js_light",
+      "javascriptreact": "jsx_light",
+      "json": "json_light",
+      "jsonc": "json_light",
+      "html": "html_light",
+      "css": "css_light",
+      "python": "py_light",
+      "rust": "rs_light",
+      "go": "go_light",
+      "c": "c_light",
+      "cpp": "cpp_light",
+      "markdown": "md_light",
+      "yaml": "yaml_light",
+      "shellscript": "sh_light"
     }
+  },
+  "rootFolder": "folder",
+  "rootFolderExpanded": "folderOpen",
+  "languageIds": {
+    "swift": "swift",
+    "typescript": "ts",
+    "typescriptreact": "tsx",
+    "javascript": "js",
+    "javascriptreact": "jsx",
+    "json": "json",
+    "jsonc": "json",
+    "html": "html",
+    "css": "css",
+    "python": "py",
+    "rust": "rs",
+    "go": "go",
+    "c": "c",
+    "cpp": "cpp",
+    "markdown": "md",
+    "yaml": "yaml",
+    "shellscript": "sh"
   }
 }

@@ -6,3 +6,4 @@ antigravity-plugin/**
 *.md
 !README.md
 !LICENSE
+scripts/**
