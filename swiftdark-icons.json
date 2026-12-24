@@ -1,0 +1,248 @@
+{
+  "iconDefinitions": {
+    "folder": {
+      "iconPath": "./icons/folder.svg"
+    },
+    "folderOpen": {
+      "iconPath": "./icons/folder-open.svg"
+    },
+    "file": {
+      "iconPath": "./icons/file.svg"
+    },
+    "swift": {
+      "iconPath": "./icons/swift.svg"
+    },
+    "ts": {
+      "iconPath": "./icons/ts.svg"
+    },
+    "tsx": {
+      "iconPath": "./icons/tsx.svg"
+    },
+    "js": {
+      "iconPath": "./icons/js.svg"
+    },
+    "jsx": {
+      "iconPath": "./icons/jsx.svg"
+    },
+    "json": {
+      "iconPath": "./icons/json.svg"
+    },
+    "html": {
+      "iconPath": "./icons/html.svg"
+    },
+    "css": {
+      "iconPath": "./icons/css.svg"
+    },
+    "py": {
+      "iconPath": "./icons/py.svg"
+    },
+    "rs": {
+      "iconPath": "./icons/rs.svg"
+    },
+    "go": {
+      "iconPath": "./icons/go.svg"
+    },
+    "c": {
+      "iconPath": "./icons/c.svg"
+    },
+    "cpp": {
+      "iconPath": "./icons/cpp.svg"
+    },
+    "md": {
+      "iconPath": "./icons/md.svg"
+    },
+    "yaml": {
+      "iconPath": "./icons/yaml.svg"
+    },
+    "sh": {
+      "iconPath": "./icons/sh.svg"
+    },
+    "git": {
+      "iconPath": "./icons/git.svg"
+    },
+    "config": {
+      "iconPath": "./icons/config.svg"
+    },
+    "folder_light": {
+      "iconPath": "./icons/folder.svg"
+    },
+    "folderOpen_light": {
+      "iconPath": "./icons/folder-open.svg"
+    },
+    "file_light": {
+      "iconPath": "./icons/file-light.svg"
+    },
+    "swift_light": {
+      "iconPath": "./icons/swift-light.svg"
+    },
+    "ts_light": {
+      "iconPath": "./icons/ts-light.svg"
+    },
+    "tsx_light": {
+      "iconPath": "./icons/tsx-light.svg"
+    },
+    "js_light": {
+      "iconPath": "./icons/js-light.svg"
+    },
+    "jsx_light": {
+      "iconPath": "./icons/jsx-light.svg"
+    },
+    "json_light": {
+      "iconPath": "./icons/json-light.svg"
+    },
+    "html_light": {
+      "iconPath": "./icons/html-light.svg"
+    },
+    "css_light": {
+      "iconPath": "./icons/css-light.svg"
+    },
+    "py_light": {
+      "iconPath": "./icons/py-light.svg"
+    },
+    "rs_light": {
+      "iconPath": "./icons/rs-light.svg"
+    },
+    "go_light": {
+      "iconPath": "./icons/go-light.svg"
+    },
+    "c_light": {
+      "iconPath": "./icons/c-light.svg"
+    },
+    "cpp_light": {
+      "iconPath": "./icons/cpp-light.svg"
+    },
+    "md_light": {
+      "iconPath": "./icons/md-light.svg"
+    },
+    "yaml_light": {
+      "iconPath": "./icons/yaml-light.svg"
+    },
+    "sh_light": {
+      "iconPath": "./icons/sh-light.svg"
+    },
+    "git_light": {
+      "iconPath": "./icons/git-light.svg"
+    },
+    "config_light": {
+      "iconPath": "./icons/config-light.svg"
+    }
+  },
+  "folder": "folder",
+  "folderExpanded": "folderOpen",
+  "file": "file",
+  "fileExtensions": {
+    "swift": "swift",
+    "ts": "ts",
+    "mts": "ts",
+    "cts": "ts",
+    "tsx": "tsx",
+    "js": "js",
+    "mjs": "js",
+    "cjs": "js",
+    "jsx": "jsx",
+    "json": "json",
+    "jsonc": "json",
+    "html": "html",
+    "htm": "html",
+    "css": "css",
+    "scss": "css",
+    "sass": "css",
+    "less": "css",
+    "py": "py",
+    "rs": "rs",
+    "go": "go",
+    "c": "c",
+    "h": "c",
+    "m": "c",
+    "mm": "cpp",
+    "cpp": "cpp",
+    "hpp": "cpp",
+    "cc": "cpp",
+    "md": "md",
+    "mdx": "md",
+    "yml": "yaml",
+    "yaml": "yaml",
+    "sh": "sh",
+    "zsh": "sh",
+    "bash": "sh",
+    "env": "config",
+    "toml": "config",
+    "ini": "config",
+    "plist": "config",
+    "xcconfig": "config",
+    "pbxproj": "swift"
+  },
+  "fileNames": {
+    ".gitignore": "git",
+    ".gitattributes": "git",
+    ".gitmodules": "git",
+    "package.json": "json",
+    "tsconfig.json": "ts",
+    "readme.md": "md",
+    "next.config.mjs": "js",
+    "next.config.ts": "ts",
+    "tailwind.config.ts": "ts",
+    "postcss.config.mjs": "js",
+    "eslint.config.mjs": "js"
+  },
+  "light": {
+    "file": "file_light",
+    "folder": "folder",
+    "folderExpanded": "folderOpen",
+    "fileExtensions": {
+      "swift": "swift_light",
+      "ts": "ts_light",
+      "mts": "ts_light",
+      "cts": "ts_light",
+      "tsx": "tsx_light",
+      "js": "js_light",
+      "mjs": "js_light",
+      "cjs": "js_light",
+      "jsx": "jsx_light",
+      "json": "json_light",
+      "jsonc": "json_light",
+      "html": "html_light",
+      "htm": "html_light",
+      "css": "css_light",
+      "scss": "css_light",
+      "sass": "css_light",
+      "less": "css_light",
+      "py": "py_light",
+      "rs": "rs_light",
+      "go": "go_light",
+      "c": "c_light",
+      "h": "c_light",
+      "m": "c_light",
+      "mm": "cpp_light",
+      "cpp": "cpp_light",
+      "hpp": "cpp_light",
+      "cc": "cpp_light",
+      "md": "md_light",
+      "mdx": "md_light",
+      "yml": "yaml_light",
+      "yaml": "yaml_light",
+      "sh": "sh_light",
+      "zsh": "sh_light",
+      "bash": "sh_light",
+      "env": "config_light",
+      "toml": "config_light",
+      "ini": "config_light",
+      "plist": "config_light",
+      "xcconfig": "config_light",
+      "pbxproj": "swift_light"
+    },
+    "fileNames": {
+      ".gitignore": "git_light",
+      ".gitattributes": "git_light",
+      ".gitmodules": "git_light",
+      "package.json": "json_light",
+      "tsconfig.json": "ts_light",
+      "readme.md": "md_light",
+      "next.config.mjs": "js_light",
+      "next.config.ts": "ts_light",
+      "tailwind.config.ts": "ts_light",
+      "postcss.config.mjs": "js_light",
+      "eslint.config.mjs": "js_light"
+    }
+  }
+}
