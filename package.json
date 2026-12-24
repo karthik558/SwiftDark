@@ -1,0 +1,73 @@
+{
+  "name": "swiftdark",
+  "displayName": "SwiftDark",
+  "description": "Xcode-inspired Light and multi-shade Dark themes (Dark, Dusk, Midnight, Obsidian) with per-language colors, tasteful italics, terminal palette, and custom SVG file icons.",
+  "version": "1.0.0",
+  "publisher": "karthik558",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "swiftdark",
+    "xcode",
+    "apple",
+    "macos",
+    "swift",
+    "dark",
+    "midnight",
+    "dusk",
+    "obsidian",
+    "light",
+    "theme",
+    "icons"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karthik558/SwiftDark.git"
+  },
+  "homepage": "https://github.com/karthik558/SwiftDark#readme",
+  "bugs": {
+    "url": "https://github.com/karthik558/SwiftDark/issues"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "SwiftDark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/swiftdark-dark.json"
+      },
+      {
+        "label": "SwiftDark Dusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/swiftdark-dusk.json"
+      },
+      {
+        "label": "SwiftDark Midnight",
+        "uiTheme": "vs-dark",
+        "path": "./themes/swiftdark-midnight.json"
+      },
+      {
+        "label": "SwiftDark Obsidian",
+        "uiTheme": "vs-dark",
+        "path": "./themes/swiftdark-obsidian.json"
+      },
+      {
+        "label": "SwiftDark Light",
+        "uiTheme": "vs",
+        "path": "./themes/swiftdark-light.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "swiftdark-icons",
+        "label": "SwiftDark Icons",
+        "path": "./swiftdark-icons.json"
+      }
+    ]
+  }
+}
