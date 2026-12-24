@@ -5,7 +5,7 @@
 <h1 align="center">SwiftDark</h1>
 
 <p align="center">
-  Five Xcode-inspired palettes, adaptive file icons and rounded product icons for VS Code and Antigravity IDE.
+  Five Xcode-inspired palettes, adaptive file icons and outline and filled product icons for VS Code and Antigravity IDE.
 </p>
 
 <picture>
@@ -35,7 +35,18 @@ Open the Command Palette with **⌘⇧P** on macOS or **Ctrl+Shift+P** on Window
 
 1. **Preferences: Color Theme** → pick a SwiftDark palette.
 2. **Preferences: File Icon Theme** → **SwiftDark Icons**. The file and folder artwork switches with the active palette.
-3. **Preferences: Product Icon Theme** → **SwiftDark Product Icons**. Common actions use rounded outlines that inherit the current UI colors. Other actions keep the editor’s default symbols.
+3. **Preferences: Product Icon Theme** → **SwiftDark Product Icons — Outline** or **SwiftDark Product Icons — Filled**.
+
+### Product icon styles
+
+![Outline and Filled product icons in Obsidian and Light](./previews/product-icons.png)
+
+Both styles inherit the active UI colors. They cover navigation, editing, source control, debugging, terminals, AI assistants, notifications and the status bar. Shared actions use the same glyph across views. State markers such as empty and filled stars keep their meaning in both styles. Native macOS controls, webviews and extensions that draw their own images are outside the product icon API.
+
+| Style | `workbench.productIconTheme` |
+| --- | --- |
+| Outline | `swiftdark-product-icons` |
+| Filled | `swiftdark-product-icons-filled` |
 
 ### Follow system appearance
 
@@ -60,6 +71,14 @@ Copy the contents of `antigravity-plugin/` to `~/.gemini/config/plugins/swiftdar
 
 ## Artwork
 
-The extension icon source is [scripts/icon.svg](./scripts/icon.svg). The product font and its manifest are checked in. To edit the glyphs, install `fonttools` and `skia-pathops` in a Python environment and run `python3 scripts/build-product-icons.py`. Packaging uses the existing font.
+The extension icon source is [scripts/icon.svg](./scripts/icon.svg). The product fonts combine original SwiftDark drawings with [Phosphor Icons](https://phosphoricons.com/) under the [MIT license](./PHOSPHOR-LICENSE.txt). Both WOFFs and manifests are checked in. Packaging requires no icon dependencies.
+
+To change the artwork, edit [the icon map](./scripts/product-icons.json) and [font generator](./scripts/build-product-icons.py). Each key names a drawing, with optional `/variant` and `+badge` modifiers. Each list contains the editor IDs using that drawing. Rebuild both styles in a Python 3.13 virtual environment.
+
+```bash
+python3 -m pip install fonttools==4.69.1 skia-pathops==0.9.2
+npm install --no-save --package-lock=false --ignore-scripts @phosphor-icons/core@2.1.1
+python3 scripts/build-product-icons.py node_modules/@phosphor-icons/core
+```
 
 [MIT](./LICENSE) © [Karthik Lal](https://github.com/karthik558)

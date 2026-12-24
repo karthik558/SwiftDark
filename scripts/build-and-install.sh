@@ -157,10 +157,15 @@ import json
 from pathlib import Path
 
 package = json.loads(Path("package.json").read_text())
+mapping = json.loads(Path("scripts/product-icons.json").read_text())
+expected = {alias: {"fontCharacter": f"\\{code:04X}"}
+            for code, aliases in enumerate(mapping.values(), 0xE001) for alias in aliases}
 for kind in ("themes", "iconThemes", "productIconThemes"):
     for entry in package["contributes"][kind]:
         path = Path(entry["path"])
         theme = json.loads(path.read_text())
+        if kind == "productIconThemes" and theme["iconDefinitions"] != expected:
+            raise SystemExit(f"{path}: product icon mappings changed. Rebuild both fonts and manifests.")
         assets = [icon["iconPath"] for icon in theme.get("iconDefinitions", {}).values() if "iconPath" in icon]
         assets.extend(src["path"] for font in theme.get("fonts", []) for src in font["src"])
         for asset in assets:
