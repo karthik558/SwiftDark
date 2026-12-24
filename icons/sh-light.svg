@@ -1,6 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-  <path d="M3 1.5A1.5 1.5 0 0 1 4.5 0h5.379a1.5 1.5 0 0 1 1.06.44l2.622 2.62A1.5 1.5 0 0 1 14 4.122V14.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 3 14.5v-13Z" fill="#F5F5F7" stroke="#C7C7CC" stroke-width="0.6"/>
-  <path d="M9.5 0.2V3.5A1 1 0 0 0 10.5 4.5h3.3" fill="none" stroke="#C7C7CC" stroke-width="0.6"/>
-  <rect x="2" y="6.8" width="12" height="7" rx="1.6" fill="#1E8E3E"/>
-  <text x="8" y="12.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, sans-serif" font-size="6.2" font-weight="700" fill="#FFFFFF" letter-spacing="-0.2">&gt;_</text>
+  <defs>
+    <linearGradient id="pg_sh_l" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFEFF5"/>
+    </linearGradient>
+  </defs>
+  <path d="M2.2 2.1A1.5 1.5 0 0 1 3.7 0.6h6.1l4.8 4.8v8.5a1.5 1.5 0 0 1-1.5 1.5H3.7a1.5 1.5 0 0 1-1.5-1.5V2.1Z" fill="url(#pg_sh_l)" stroke="#8E8E9E" stroke-width="0.85" stroke-linejoin="round"/>
+  <path d="M9.8 0.6v3.3a1.5 1.5 0 0 0 1.5 1.5h3.3Z" fill="#D5D5E0"/>
+  <path d="M9.8 0.6v3.3a1.5 1.5 0 0 0 1.5 1.5h3.3" fill="none" stroke="#8E8E9E" stroke-width="0.85" stroke-linejoin="round"/>
+  <line x1="4.0" y1="3.4" x2="8.1" y2="3.4" stroke="#B0B0C0" stroke-width="0.9" stroke-linecap="round"/>
+  <line x1="4.0" y1="5.1" x2="9.4" y2="5.1" stroke="#B0B0C0" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="0.8" y="6.6" width="14.4" height="7.6" rx="1.9" fill="#1A8C38" stroke="#000000" stroke-opacity="0.12" stroke-width="0.4"/>
+  <path d="M4.6 8.5l2.5 1.9-2.5 1.9" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="8.2" y1="12.3" x2="11.4" y2="12.3" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round"/>
 </svg>

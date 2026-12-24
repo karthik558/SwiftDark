@@ -2,7 +2,7 @@
   "name": "swiftdark",
   "displayName": "SwiftDark",
   "description": "Xcode-inspired Light and multi-shade Dark themes (Dark, Dusk, Midnight, Obsidian) with per-language colors, tasteful italics, terminal palette, and custom SVG file icons.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "karthik558",
   "license": "MIT",
   "icon": "icon.png",
