@@ -7,3 +7,5 @@ antigravity-plugin/**
 !README.md
 !LICENSE
 scripts/**
+.github/**
+!CHANGELOG.md

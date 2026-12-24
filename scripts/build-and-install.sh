@@ -156,6 +156,10 @@ python3 - <<'PYTHON'
 import json
 from pathlib import Path
 
+license_file = Path("PHOSPHOR-LICENSE.txt")
+if not license_file.is_file() or "Copyright (c) 2023 Phosphor Icons" not in license_file.read_text():
+    raise SystemExit("Missing Phosphor Icons license. Restore PHOSPHOR-LICENSE.txt before packaging.")
+
 package = json.loads(Path("package.json").read_text())
 mapping = json.loads(Path("scripts/product-icons.json").read_text())
 expected = {alias: {"fontCharacter": f"\\{code:04X}"}
@@ -180,7 +184,7 @@ build_vsix() {
   if command -v vsce >/dev/null 2>&1; then
     vsce package --no-dependencies -o "$VSIX_FILE"
   elif command -v npx >/dev/null 2>&1; then
-    npx --yes @vscode/vsce package --no-dependencies -o "$VSIX_FILE"
+    npx --yes @vscode/vsce@4.1.1 package --no-dependencies -o "$VSIX_FILE"
   else
     echo "Error: Neither 'vsce' nor 'npx' is available." >&2
     exit 1

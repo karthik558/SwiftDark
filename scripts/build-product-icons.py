@@ -174,6 +174,15 @@ def glyph(assets, spec, filled):
             else:
                 mark = shape(BADGES[badge], 80 if badge in ('clock', 'bug', 'lock', 'chat') else 108)
         path = combine(combine(path, clear, subtract=True), mark)
+    # The horizontal activity bar has only 16 px. Fit its main symbols to
+    # 15 px in both fonts, retaining a half-pixel inset and a fixed advance.
+    if spec in {'files', 'file', 'magnifying-glass', 'git-branch', 'play+bug',
+                'devices', 'squares-four', 'user-circle', 'gear-six', 'flask',
+                'terminal-window', 'folder', 'folder-open', 'file-plus', 'folder-plus'}:
+        left, bottom, right, top = path.bounds
+        scale = max(1, 960 / max(right - left, top - bottom))
+        path = path.transform(scale, 0, 0, scale, 512 - scale * (left + right) / 2,
+                              384 - scale * (top + bottom) / 2)
     # Keep curves inside the em square after quadratic conversion.
     left, bottom, right, top = path.bounds
     if left < 4 or bottom < -124 or right > 1020 or top > 892:

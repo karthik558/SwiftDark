@@ -19,11 +19,11 @@
 
 | Theme | Editor | Sidebar | Terminal |
 | --- | --- | --- | --- |
-| SwiftDark | `#1C1D22` | `#26282F` | `#1F2026` |
-| SwiftDark Dusk | `#202236` | `#2B2E46` | `#23253A` |
-| SwiftDark Midnight | `#131927` | `#1E263A` | `#161C2C` |
-| SwiftDark Obsidian | `#0D1119` | `#171E2A` | `#0F141E` |
-| SwiftDark Light | `#FFFFFF` | `#F4F6FA` | `#F9FAFD` |
+| SwiftDark | `#1F1F24` | `#29292F` | `#1B1B20` |
+| SwiftDark Dusk | `#26222B` | `#312C38` | `#231F28` |
+| SwiftDark Midnight | `#14161C` | `#1E212A` | `#111319` |
+| SwiftDark Obsidian | `#0D0D0E` | `#19191B` | `#101011` |
+| SwiftDark Light | `#FFFFFF` | `#F6F6F8` | `#FAFAFA` |
 
 The palettes use pink keywords, coral strings, teal declarations and violet built-ins. Comments stay italic. TypeScript, JSX, Rust and C++ have additional language-specific rules. Each palette also covers terminal colors, version control, diagnostics and suggestions.
 
@@ -68,6 +68,12 @@ The editor controls the shape of tabs, windows and panels. SwiftDark uses native
 ## Antigravity App
 
 Copy the contents of `antigravity-plugin/` to `~/.gemini/config/plugins/swiftdark/`. Select SwiftDark under **Settings → Appearance → Preset** and click **Apply**. This plugin supplies the five palettes. File and product icons belong to the IDE extension.
+
+## Publish a release
+
+Set the version in `package.json` and add a matching `## 1.2.1` heading with release notes in [CHANGELOG.md](./CHANGELOG.md), replacing the example version as needed. Commit those changes before tagging the release.
+
+Pushing the matching tag (for example, `v1.2.1`) triggers [Release VSIX](./.github/workflows/release.yml). It verifies the version and notes, packages the extension, checks the license and publishes the VSIX to GitHub Releases. Ordinary branch pushes do not publish a release.
 
 ## Artwork
 

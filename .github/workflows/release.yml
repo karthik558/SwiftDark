@@ -1,0 +1,50 @@
+name: Release VSIX
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Check version and extract release notes
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Expected tag v$version to match package.json"
+            exit 1
+          fi
+          awk -v heading="## $version" '
+            /^## / { if (found) exit; found = ($0 == heading); next }
+            found { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::Missing release notes for $version in CHANGELOG.md"
+            exit 1
+          fi
+          echo "VSIX=swiftdark-$version.vsix" >> "$GITHUB_ENV"
+
+      - name: Package and verify extension
+        run: |
+          ./scripts/build-and-install.sh --no-bump --no-install
+          unzip -tq "$VSIX"
+          unzip -p "$VSIX" extension/PHOSPHOR-LICENSE.txt | cmp - PHOSPHOR-LICENSE.txt
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$VSIX" --verify-tag \
+            --title "SwiftDark $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
