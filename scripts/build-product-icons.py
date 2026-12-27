@@ -179,14 +179,18 @@ def glyph(assets, spec, filled):
     if spec in {'files', 'file', 'magnifying-glass', 'git-branch', 'play+bug',
                 'devices', 'squares-four', 'user-circle', 'gear-six', 'flask',
                 'terminal-window', 'folder', 'folder-open', 'file-plus', 'folder-plus'}:
-        left, bottom, right, top = path.bounds
-        scale = max(1, 960 / max(right - left, top - bottom))
-        path = path.transform(scale, 0, 0, scale, 512 - scale * (left + right) / 2,
-                              384 - scale * (top + bottom) / 2)
+        if path.bounds is not None:
+            left, bottom, right, top = path.bounds
+            extent = max(right - left, top - bottom)
+            if extent > 0:
+                scale = max(1, 960 / extent)
+                path = path.transform(scale, 0, 0, scale, 512 - scale * (left + right) / 2,
+                                      384 - scale * (top + bottom) / 2)
     # Keep curves inside the em square after quadratic conversion.
-    left, bottom, right, top = path.bounds
-    if left < 4 or bottom < -124 or right > 1020 or top > 892:
-        path = path.transform(.97, 0, 0, .97, 15, 12)
+    if path.bounds is not None:
+        left, bottom, right, top = path.bounds
+        if left < 4 or bottom < -124 or right > 1020 or top > 892:
+            path = path.transform(.97, 0, 0, .97, 15, 12)
     pen = TTGlyphPen(None)
     path.draw(Cu2QuPen(pen, max_err=.5))
     return pen.glyph()
